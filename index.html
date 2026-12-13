@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>바당클린맵 최종 발표</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/logo.png">
+<link rel="stylesheet" href="css/show.css">
+</head>
+<body class="noclock">
+<!--
+  바당클린맵 최종 발표 (2026 제주 AX 해커톤, 12월 20일)
+  - 인터넷 없이 이 파일을 브라우저로 열면 된다.
+  - 대본과 길이: js/lines.js (narration.json에서 만든다)
+  - 신호(data-cue): "줄 번호[@줄 안의 위치 0~1]:붙일 클래스"  예) 2@0.4:on
+-->
+<div id="stage">
+
+  <!-- 1. 오프닝 -->
+  <section class="scene" id="s1">
+    <div class="coast"></div>
+    <div class="tag fx pop" data-cue="1@0.3:on;2:gone" style="left:170px;top:150px;rotate:-2deg">바당<small>제주어로 '바다'</small></div>
+    <div class="trash fx pop" data-kind="net" data-cue="2@0.05:on" style="left:520px;top:812px;width:210px"></div>
+    <div class="trash fx pop" data-kind="buoy" data-cue="2@0.16:on" style="left:850px;top:846px;width:104px"></div>
+    <div class="trash fx pop" data-kind="bottle" data-cue="2@0.27:on" style="left:1050px;top:816px;width:150px"></div>
+    <div class="trash fx pop" data-kind="weed" data-cue="2@0.38:on" style="left:1260px;top:850px;width:220px"></div>
+    <div class="trash fx pop" data-kind="rope" data-cue="2@0.49:on" style="left:300px;top:860px;width:170px"></div>
+    <div class="trash fx pop" data-kind="cap" data-cue="2@0.58:on" style="left:760px;top:884px;width:70px"></div>
+    <div class="trash fx pop" data-kind="buoy" data-cue="2@0.67:on" style="left:1560px;top:836px;width:84px"></div>
+    <div class="trash fx pop" data-kind="bottle" data-cue="2@0.76:on" style="left:1680px;top:876px;width:120px"></div>
+    <div class="drone fx fly" data-cue="3:on" style="left:1606px;top:330px;width:270px;height:153px"></div>
+    <div class="board fx unfold" data-cue="3@0.42:on;3@0.5:sfx-detect_done" style="left:330px;top:236px;width:1260px">
+      <i class="pin" style="left:64px"></i><i class="pin" style="right:64px"></i>
+      <h1><img src="img/logo.png" alt="">바당클린맵</h1>
+      <p>드론 사진으로 찾는 제주 해안쓰레기 수거 지도</p>
+    </div>
+  </section>
+
+  <!-- 2. 문제 -->
+  <section class="scene" id="s2">
+    <div class="chip plain fx left" data-cue="1:on">문제</div>
+    <div class="wall-line"></div>
+    <div class="cal fx down" data-cue="1@0.3:on">
+      <i>월요일</i><span>이번 주<br>수거 계획</span>
+    </div>
+    <div class="char fx up" data-who="gong" data-cue="1:on;2:worry" style="left:390px;top:262px;width:330px;height:610px"></div>
+    <i class="thought fx pop" data-cue="2:on" style="left:700px;top:318px;width:26px;height:26px"></i>
+    <i class="thought fx pop" data-cue="2@0.08:on" style="left:742px;top:282px;width:40px;height:40px"></i>
+
+    <div class="card fx pop" data-cue="2@0.15:on" style="left:810px;top:230px;width:340px;rotate:-2deg">
+      <svg viewBox="0 0 300 200" aria-hidden="true">
+        <path d="M30 50 l80 -22 l80 22 l80 -22 v124 l-80 22 l-80 -22 l-80 22z" fill="#DDF0E8"/>
+        <path d="M110 28 v124 M190 50 v124" stroke="#9CCDBB" stroke-width="5"/>
+        <path d="M30 120 q60 -40 110 -10 t130 -30" stroke="#5BB8F5" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <path d="M150 150 s44 -42 44 -78 a44 44 0 0 0 -88 0 c0 36 44 78 44 78z" fill="#D64545"/>
+        <text x="150" y="92" text-anchor="middle" font-family="Jua, sans-serif" font-size="56" fill="#fff">?</text>
+      </svg>
+      <h3>어디에, 얼마나?</h3>
+      <p>현장을 돌아봐야 압니다</p>
+    </div>
+    <div class="card fx pop" data-cue="3@0.1:on;3@0.15:sfx-alert" style="left:1175px;top:270px;width:340px;rotate:1.5deg">
+      <svg viewBox="0 0 300 200" aria-hidden="true">
+        <path d="M0 150 q40 -20 75 0 t75 0 t75 0 t75 0 v50 h-300z" fill="#6CCBD0"/>
+        <path d="M30 166 l34 -70 l60 -30 l56 20 l40 -14 l50 40 l24 54z" fill="#4A535B"/>
+        <path d="M64 96 l60 -30 l56 20 l-50 16z" fill="#69747D"/>
+        <path d="M150 6 l60 104 h-120z" fill="#F2C230" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M150 44 v34" stroke="#24292E" stroke-width="10" stroke-linecap="round"/><circle cx="150" cy="94" r="6" fill="#24292E"/>
+      </svg>
+      <h3>갯바위는 위험</h3>
+      <p>걸어서 살피기 어렵습니다</p>
+    </div>
+    <div class="card fx pop" data-cue="4@0.1:on" style="left:1540px;top:230px;width:340px;rotate:-1deg">
+      <svg viewBox="0 0 300 200" aria-hidden="true">
+        <path d="M40 190 q-14 -70 6 -120 l14 -22 h60 l14 22 q20 50 6 120z" fill="#E8DCC2"/>
+        <path d="M60 48 h60 l-8 -18 h-44z" fill="#CDBE9E"/><path d="M58 60 h64" stroke="#B58A5A" stroke-width="6" stroke-linecap="round"/>
+        <path d="M150 190 q-14 -60 6 -104 l12 -20 h54 l12 20 q20 44 6 104z" fill="#F1E7D0"/>
+        <path d="M168 66 h54 l-8 -16 h-38z" fill="#CDBE9E"/><path d="M166 78 h58" stroke="#B58A5A" stroke-width="6" stroke-linecap="round"/>
+        <text x="90" y="150" text-anchor="middle" font-family="Jua, sans-serif" font-size="70" fill="#0E8C9B">?</text>
+        <text x="196" y="156" text-anchor="middle" font-family="Jua, sans-serif" font-size="60" fill="#0E8C9B">?</text>
+      </svg>
+      <h3>마대는 몇 장?</h3>
+      <p>경험에 기대어 정합니다</p>
+    </div>
+
+    <div class="desk"></div>
+    <svg class="deskstuff" viewBox="0 0 700 150" aria-hidden="true">
+      <rect x="20" y="92" width="230" height="16" rx="3" fill="#FFFDF8"/><rect x="30" y="76" width="230" height="16" rx="3" fill="#F1ECE0"/><rect x="14" y="60" width="230" height="16" rx="3" fill="#FFFDF8"/>
+      <path d="M330 40 h70 v60 a14 14 0 0 1 -14 14 h-42 a14 14 0 0 1 -14 -14z" fill="#0E8C9B"/><path d="M400 56 h14 a16 16 0 0 1 0 32 h-14" stroke="#0E8C9B" stroke-width="10" fill="none"/>
+      <rect x="480" y="98" width="190" height="12" rx="6" fill="#0B2E4A"/><rect x="640" y="98" width="30" height="12" rx="6" fill="#F2C230"/>
+    </svg>
+  </section>
+
+  <!-- 3. 해결 -->
+  <section class="scene" id="s3">
+    <div class="chip plain fx left" data-cue="1:on">해결</div>
+    <div class="t title fx down" data-cue="1@0.05:on">사진만 올리면 <em>계획서까지</em></div>
+
+    <div class="step fx pop" data-cue="1@0.3:on;1@0.3:sfx-click" style="left:70px"><b>1</b>
+      <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 30v9h30v-9M24 32V9M14 19l10-10 10 10"/></svg></div>
+      <h3>사진 올리기</h3><p>끌어다 놓으면 끝</p></div>
+    <i class="arrow fx fade" data-cue="2@0.02:on" style="left:392px"></i>
+    <div class="step fx pop" data-cue="2@0.04:on" style="left:426px"><b>2</b>
+      <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16V8h8M32 8h8v8M40 32v8h-8M16 40H8v-8"/><circle cx="24" cy="24" r="7"/></svg></div>
+      <h3>AI 탐지</h3><p>쓰레기를 찾아 색칠</p></div>
+    <i class="arrow fx fade" data-cue="2@0.26:on" style="left:748px"></i>
+    <div class="step fx pop" data-cue="2@0.28:on" style="left:782px"><b>3</b>
+      <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 42s13-11 13-22a13 13 0 0 0-26 0c0 11 13 22 13 22z"/><circle cx="24" cy="20" r="4.5"/></svg></div>
+      <h3>오염 지도</h3><p>어디에 얼마나</p></div>
+    <i class="arrow fx fade" data-cue="2@0.48:on" style="left:1104px"></i>
+    <div class="step fx pop" data-cue="2@0.5:on" style="left:1138px"><b>4</b>
+      <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12h20M20 24h20M20 36h20"/><circle cx="10" cy="12" r="2.6" fill="#fff"/><circle cx="10" cy="24" r="2.6" fill="#fff"/><circle cx="10" cy="36" r="2.6" fill="#fff"/></svg></div>
+      <h3>우선순위</h3><p>어디부터 치울지</p></div>
+    <i class="arrow fx fade" data-cue="2@0.7:on" style="left:1460px"></i>
+    <div class="step fx pop" data-cue="2@0.72:on;2@0.74:sfx-report_done" style="left:1494px"><b>5</b>
+      <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 6h15l8 8v28H13zM28 6v8h8M19 25h11M19 32h11"/></svg></div>
+      <h3>수거 계획서</h3><p>워드 파일로 받기</p></div>
+
+    <div class="char fx walkin flip" data-who="hak" data-anim="walk" data-cue="1@0.3:on;1@0.3+1.4:-flip;1@0.3+1.4:work;3@0.2:cheer" style="left:98px;top:652px;width:260px;height:290px;--from:-420px"></div>
+    <div class="tag navy fx pop" data-cue="3@0.15:on" style="left:560px;top:730px">화면 6개<small>메뉴 순서가 곧 사용 순서입니다</small></div>
+    <div class="char fx walkin" data-who="gong" data-anim="walk" data-cue="2@0.7:on;2@0.7+1.4:happy" style="left:1522px;top:652px;width:260px;height:290px;--from:420px"></div>
+  </section>
+
+  <!-- 4-1. 사진 올리기 -->
+  <section class="scene" id="s4a">
+    <div class="chip fx left" data-cue="1:on"><b>1</b>사진 올리기</div>
+    <div class="frame fx up zoom-upload" data-cue="1@0.05:on;2@0.1:zoom" style="left:70px;top:150px;width:1180px">
+      <i class="tape tl"></i><i class="tape tr"></i>
+      <div class="view"><img src="img/screen_upload.jpg" alt=""></div>
+    </div>
+    <div class="polaroid fx down" data-cue="1@0.3:on;1@0.36:sfx-click" style="left:1296px;top:150px;rotate:-6deg"><img src="img/thumb_1.jpg" alt=""></div>
+    <div class="polaroid fx down" data-cue="1@0.48:on;1@0.54:sfx-click" style="left:1474px;top:126px;rotate:3deg"><img src="img/thumb_2.jpg" alt=""></div>
+    <div class="polaroid fx down" data-cue="1@0.66:on;1@0.72:sfx-click" style="left:1652px;top:158px;rotate:8deg"><img src="img/thumb_3.jpg" alt=""></div>
+
+    <div class="tag fx pop" data-cue="2@0.12:on;2@0.14:sfx-upload_done" style="left:1300px;top:478px">위도 · 경도<small>사진 속 GPS에서</small></div>
+    <div class="tag teal fx pop" data-cue="2@0.42:on" style="left:1300px;top:618px">촬영 고도<small>드론 기록에서</small></div>
+    <div class="tag fx pop" data-cue="2@0.7:on" style="left:1300px;top:758px">1픽셀 크기<small>면적 계산의 바탕</small></div>
+    <div class="tag yellow fx pop" data-cue="3@0.1:on;3@0.12:sfx-alert" style="left:120px;top:764px;rotate:-2deg">GPS 없는 사진<small>따로 표시 · 좌표 직접 입력</small></div>
+    <div class="char fx walkin" data-who="hak" data-anim="walk" data-cue="1@0.1:on;1@0.1+1.4:work;2@0.1:point;2@0.8:cheer;3:talk" style="left:1606px;top:470px;width:290px;height:470px;--from:380px"></div>
+  </section>
+
+  <!-- 4-2. 탐지 결과 -->
+  <section class="scene" id="s4b">
+    <div class="chip fx left" data-cue="1:on"><b>2</b>탐지 결과</div>
+    <div class="frame fx up" data-cue="1@0.05:on" style="left:70px;top:140px;width:992px">
+      <i class="tape tl"></i><i class="tape tr"></i>
+      <div class="view detect" data-cue="1@0.38:scan;1@0.95:sfx-detect_done">
+        <img src="img/photo_original.jpg" alt="">
+        <div class="after"><img src="img/photo_detected.jpg" alt=""></div>
+        <i class="bar"></i>
+      </div>
+    </div>
+    <div class="note-s fx fade" data-cue="1@0.5:on" style="left:1110px;top:150px">팀이 직접 찍은 드론 사진 · 실제 탐지 결과</div>
+    <div class="legend fx right" data-cue="2@0.02:on" style="left:1110px;top:210px"><i style="background:var(--plastic)"></i>플라스틱류</div>
+    <div class="legend fx right" data-cue="2@0.25:on" style="left:1110px;top:328px"><i style="background:var(--buoy)"></i>스티로폼 부표</div>
+    <div class="legend fx right" data-cue="2@0.5:on" style="left:1110px;top:446px"><i style="background:var(--gear)"></i>폐어구</div>
+    <div class="legend fx right" data-cue="2@0.72:on" style="left:1110px;top:564px"><i style="background:var(--sarg)"></i>괭생이모자반</div>
+    <div class="char fx walkin" data-who="sook" data-anim="walk" data-cue="1@0.1:on;1@0.1+1.4:work;2@0.02:point;3:talk;3@0.5:cheer" style="left:1560px;top:470px;width:300px;height:470px;--from:420px"></div>
+    <div class="tag teal fx pop" data-cue="3@0.3:on;3@0.34:sfx-click" style="left:1110px;top:700px">6.0 m²<small>이 사진에서 쓰레기가 덮은 면적</small></div>
+  </section>
+
+  <!-- 4-3. 오염 지도 -->
+  <section class="scene" id="s4c">
+    <div class="chip fx left" data-cue="1:on"><b>3</b>오염 지도</div>
+    <div class="frame fx up zoom-map" data-cue="1@0.05:on;1@0.55:zoom" style="left:70px;top:150px;width:1180px">
+      <i class="tape tl"></i><i class="tape tr"></i>
+      <div class="view"><img src="img/screen_map.jpg" alt=""></div>
+    </div>
+    <div class="frame fx right" data-cue="2@0.05:on;2@0.08:sfx-click" style="left:1296px;top:160px;width:560px;rotate:1.5deg">
+      <div class="view"><img src="img/screen_heat.jpg" alt=""></div>
+      <span class="cap">히트맵으로 한눈에</span>
+    </div>
+    <div class="frame fx right" data-cue="3@0.05:on;3@0.08:sfx-click" style="left:1296px;top:500px;width:560px;rotate:-1.5deg">
+      <div class="view"><img src="img/screen_popup.jpg" alt=""></div>
+      <span class="cap">마커를 누르면 사진과 수치</span>
+    </div>
+    <div class="char fx walkin" data-who="gong" data-anim="walk" data-cue="1@0.3:on;1@0.3+2:point;2@0.5:idle;3@0.5:happy" style="left:1150px;top:640px;width:230px;height:310px;--from:820px;--walk:2s"></div>
+  </section>
+
+  <!-- 4-4. 수거 우선순위 -->
+  <section class="scene" id="s4d">
+    <div class="chip fx left" data-cue="1:on"><b>4</b>수거 우선순위</div>
+    <div class="frame fx up zoom-prio" data-cue="1@0.05:on;1@0.66:zoom;3:-zoom" style="left:70px;top:150px;width:1180px">
+      <i class="tape tl"></i><i class="tape tr"></i>
+      <div class="view"><img src="img/screen_priority.jpg" alt=""></div>
+    </div>
+    <div class="tag fx pop" data-cue="1@0.04:on;3@0.1:nudge" style="left:1296px;top:160px">오염량<small>많이 쌓인 곳 먼저</small></div>
+    <div class="tag fx pop" data-cue="1@0.2:on;3@0.25:nudge" style="left:1296px;top:290px">관광 중요도<small>해수욕장 · 올레길</small></div>
+    <div class="tag fx pop" data-cue="1@0.36:on;3@0.4:nudge" style="left:1296px;top:420px">접근성<small>차가 닿는 곳</small></div>
+    <div class="char fx walkin" data-who="jun" data-anim="walk" data-cue="1@0.1:on;1@0.1+1.4:work;2@0.2:point;3:work;3@0.5:cheer" style="left:1610px;top:130px;width:280px;height:430px;--from:360px"></div>
+    <div class="frame fx up" data-cue="2@0.05:on;2@0.1:sfx-click" style="left:1296px;top:580px;width:560px;rotate:-1.2deg">
+      <div class="view"><img src="img/screen_route.jpg" alt=""></div>
+    </div>
+  </section>
+
+  <!-- 4-5. 수거 계획서 -->
+  <section class="scene" id="s4e">
+    <div class="chip fx left" data-cue="1:on"><b>5</b>수거 계획서</div>
+    <div class="frame fx up" data-cue="1@0.05:on" style="left:70px;top:150px;width:900px">
+      <i class="tape tl"></i><i class="tape tr"></i>
+      <div class="view"><img src="img/screen_report.jpg" alt=""></div>
+    </div>
+    <div class="tag fx pop" data-cue="1@0.6:on" style="left:90px;top:706px">숫자는 집계 그대로<small>AI는 받은 숫자로 글만 씁니다</small></div>
+    <div class="tag teal fx pop" data-cue="2@0.5:on" style="left:540px;top:706px">.docx 내려받기<small>바로 고쳐 쓸 수 있습니다</small></div>
+    <div class="tag navy fx pop" data-cue="3@0.1:on" style="left:90px;top:842px;font-size:31px">개요 · 오염 현황 · 우선순위 · 인력·장비 · 작업 순서 · 주의 사항</div>
+    <div class="sheet fx right" data-cue="1@0.4:on;1@0.45:sfx-report_done" style="left:1016px;top:126px;width:540px;height:770px;--scroll:-450px"><img src="img/screen_report_long.jpg" alt=""></div>
+    <div class="wordfile fx stamp" data-cue="2@0.12:on;2@0.14:sfx-click" style="left:1630px;top:150px">W<small>.docx</small></div>
+    <div class="char fx walkin" data-who="ha" data-anim="walk" data-cue="1@0.15:on;1@0.15+1.4:work;2@0.3:cheer;3@0.05:point" style="left:1590px;top:450px;width:290px;height:480px;--from:400px"></div>
+  </section>
+
+  <!-- 5. 기술 -->
+  <section class="scene" id="s5">
+    <div class="chip plain fx left" data-cue="1:on">기술</div>
+    <div class="chart fx up" data-cue="1@0.1:on" style="top:136px;height:740px">
+      <h3>탐지 정확도 <small>mAP50 · 드론 시험 사진 719장</small></h3>
+      <div class="base"></div>
+      <div class="col fx fade" data-cue="2@0.12:on" style="left:75px"><div class="v">0.34</div><div class="barv" style="height:194px;background:#A9B8C2"></div><div class="l"><b>1차</b>지상 사진</div></div>
+      <div class="col fx fade" data-cue="2@0.62:on;2@0.66:sfx-detect_done" style="left:265px"><div class="v">0.70</div><div class="barv" style="height:400px;background:var(--teal)"></div><div class="l"><b>2차</b>드론 사진</div></div>
+      <div class="col fx fade" data-cue="3@0.08:on" style="left:455px"><div class="v">0.69</div><div class="barv" style="height:394px;background:#5FB6C0"></div><div class="l"><b>3차</b>빈 조각 추가</div></div>
+      <div class="col fx fade" data-cue="3@0.2:on" style="left:645px"><div class="v">0.69</div><div class="barv" style="height:394px;background:var(--navy)"></div><div class="l"><b>4차</b>팀 배경 추가</div></div>
+      <div class="tag yellow fx stamp" data-cue="2@0.88:on" style="left:60px;top:108px;rotate:-5deg">약 두 배</div>
+    </div>
+    <div class="frame fx right" data-cue="1@0.45:on;5:gone" style="left:990px;top:136px;width:420px">
+      <div class="view" style="height:290px"><img src="img/photo_detected.jpg" alt="" style="height:100%;object-fit:cover"></div>
+    </div>
+    <div class="tag navy fx pop" data-cue="1@0.6:on;5:gone" style="left:1436px;top:150px">YOLO 세그멘테이션<small>모양을 따라 영역을 잡는 모델</small></div>
+    <div class="tag fx pop" data-cue="5@0.08:on" style="left:990px;top:150px">Streamlit<small>화면 · 서버</small></div>
+    <div class="tag navy fx pop" data-cue="5@0.08:on" style="left:1400px;top:150px">YOLO 세그멘테이션<small>탐지 모델</small></div>
+    <div class="tag teal fx pop" data-cue="5@0.34:on" style="left:990px;top:310px">브이월드 항공사진<small>지도</small></div>
+    <div class="tag fx pop" data-cue="5@0.62:on" style="left:1400px;top:310px">언어 모델 (LLM)<small>계획서 글쓰기</small></div>
+    <div class="tag fx pop" data-cue="3@0.62:on;3@0.66:sfx-click;5:gone" style="left:1436px;top:306px;font-size:66px">21곳 <span style="color:var(--teal)">→ 5곳</span><small>바다를 통째로 잡던 큰 오탐</small></div>
+    <div class="gsd fx up" data-cue="4@0.05:on" style="top:500px;height:376px">
+      <svg viewBox="0 0 850 376" aria-hidden="true">
+        <path d="M40 320 h250" stroke="#B58A5A" stroke-width="10" stroke-linecap="round"/>
+        <path d="M165 96 L60 316 M165 96 L270 316" stroke="#0E8C9B" stroke-width="4" stroke-dasharray="10 10"/>
+        <rect x="148" y="298" width="34" height="22" fill="#F27A30"/>
+        <g transform="translate(95 30) scale(.46)">
+          <ellipse cx="52" cy="38" rx="50" ry="6" fill="#0B2E4A"/><ellipse cx="248" cy="38" rx="50" ry="6" fill="#0B2E4A"/>
+          <path d="M40 62 h220 a8 8 0 0 1 0 16 h-70 l-12 10 h-56 l-12 -10 h-70 a8 8 0 0 1 0 -16z" fill="#0B2E4A"/>
+          <rect x="44" y="40" width="16" height="26" rx="5" fill="#24292E"/><rect x="240" y="40" width="16" height="26" rx="5" fill="#24292E"/>
+          <rect x="100" y="50" width="100" height="52" rx="20" fill="#0E8C9B"/><circle cx="150" cy="112" r="20" fill="#24292E"/>
+        </g>
+        <path d="M312 100 v212 M300 100 h24 M300 312 h24" stroke="#0B2E4A" stroke-width="5" stroke-linecap="round"/>
+        <text x="336" y="218" font-family="Jua, sans-serif" font-size="34" fill="#0B2E4A">촬영 고도</text>
+        <text x="165" y="362" text-anchor="middle" font-family="Jua, sans-serif" font-size="28" fill="#F27A30">1픽셀</text>
+        <text x="500" y="84" font-family="Jua, sans-serif" font-size="44" fill="#0B2E4A">면적은 고도로 계산</text>
+        <rect x="500" y="112" width="320" height="92" rx="12" fill="#E6F3F4"/>
+        <text x="660" y="150" text-anchor="middle" font-family="Jua, sans-serif" font-size="27" fill="#0B7482">면적 = 픽셀 수</text>
+        <text x="660" y="188" text-anchor="middle" font-family="Jua, sans-serif" font-size="27" fill="#0B7482">× (1픽셀 크기)²</text>
+        <text x="500" y="254" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-weight="700" font-size="25" fill="#5B6770">고도 11.5 m → 1픽셀 0.31 cm</text>
+        <text x="500" y="292" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-weight="700" font-size="25" fill="#5B6770">고도 32.4 m → 1픽셀 0.86 cm</text>
+        <text x="500" y="336" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-weight="700" font-size="21" fill="#8A949B">실제 시연 사진에서 읽은 값</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 6. 믿을 수 있게 -->
+  <section class="scene" id="s6">
+    <div class="chip plain fx left" data-cue="1:on">믿을 수 있게</div>
+    <div class="rule fx up" data-cue="1@0.35:on" style="left:70px;top:150px">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="22" y="8" width="76" height="104" rx="12" fill="#0B2E4A"/><rect x="32" y="18" width="56" height="26" rx="5" fill="#BFE6D8"/>
+        <g fill="#FFFDF8"><rect x="32" y="54" width="14" height="14" rx="3"/><rect x="53" y="54" width="14" height="14" rx="3"/><rect x="32" y="74" width="14" height="14" rx="3"/><rect x="53" y="74" width="14" height="14" rx="3"/><rect x="32" y="94" width="35" height="10" rx="3"/></g>
+        <rect x="74" y="54" width="14" height="50" rx="3" fill="#F2C230"/></svg>
+      <h3>숫자는 코드가</h3><p>면적 · 수거량 · 점수는 코드가 계산하고<br>AI는 받은 숫자로 글만 씁니다</p>
+    </div>
+    <div class="rule fx up" data-cue="2@0.05:on" style="left:690px;top:150px">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="52" cy="52" r="36" fill="#E6F3F4" stroke="#0E8C9B" stroke-width="10"/><path d="M80 80 l28 28" stroke="#0B2E4A" stroke-width="14" stroke-linecap="round"/><path d="M36 52 l12 12 l22 -24" stroke="#0E8C9B" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>쓴 글은 다시 검사</h3><p>AI가 쓴 숫자를 프로그램이<br>집계 표와 하나씩 맞춰 봅니다</p>
+    </div>
+    <div class="rule fx up" data-cue="3@0.05:on" style="left:1310px;top:150px">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M14 52 a66 66 0 0 1 92 0" stroke="#A9B8C2" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M32 70 a40 40 0 0 1 56 0" stroke="#A9B8C2" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="60" cy="92" r="9" fill="#A9B8C2"/><path d="M20 108 L100 14" stroke="#D64545" stroke-width="10" stroke-linecap="round"/></svg>
+      <h3>끊겨도 끝까지</h3><p>인터넷이 없어도 같은 목차의<br>고정 양식으로 계획서를 만듭니다</p>
+    </div>
+    <div class="char fx walkin flip" data-who="jun" data-anim="walk" data-cue="1@0.3:on;1@0.3+1.4:-flip;1@0.3+1.4:talk;2:flip;2:point;3:-flip;3:talk;4:work;4@0.4:cheer" style="left:150px;top:640px;width:220px;height:300px;--from:-420px"></div>
+    <div class="tag teal fx pop" data-cue="4@0.3:on;4@0.34:sfx-detect_done" style="left:360px;top:720px;font-size:36px">자동 시험 192개 통과</div>
+    <div class="sum fx pop" data-cue="2@0.55:on" style="left:800px;top:680px">38% + 37% = "75%"</div>
+    <div class="xmark fx stamp" data-cue="2@0.75:on;2@0.76:sfx-alert" style="left:1290px;top:626px">X</div>
+    <div class="note-s fx fade" data-cue="2@0.8:on" style="left:800px;top:790px">표에 없는 합계 → 검사가 걸러 냈습니다</div>
+    <div class="seal fx stamp" data-cue="3@0.3:on;3@0.32:sfx-click" style="left:1470px;top:650px">추정</div>
+  </section>
+
+  <!-- 7. 결과 -->
+  <section class="scene" id="s7">
+    <div class="chip plain fx left" data-cue="1:on">결과</div>
+    <div class="tag navy fx pop" data-cue="1@0.2:on" style="left:330px;top:44px;font-size:38px;rotate:1deg">조천읍 신촌 해안 · 드론 사진 22장</div>
+    <div class="polaroid fx down" data-cue="1@0.3:on" style="left:110px;top:150px;rotate:-4deg"><img src="img/thumb_1.jpg" alt=""></div>
+    <div class="polaroid fx down" data-cue="1@0.38:on" style="left:400px;top:138px;rotate:2deg"><img src="img/thumb_2.jpg" alt=""></div>
+    <div class="polaroid fx down" data-cue="1@0.46:on" style="left:690px;top:152px;rotate:-2deg"><img src="img/thumb_3.jpg" alt=""></div>
+    <div class="polaroid fx down" data-cue="1@0.54:on" style="left:980px;top:140px;rotate:3deg"><img src="img/thumb_4.jpg" alt=""></div>
+    <div class="polaroid fx down" data-cue="1@0.62:on" style="left:1270px;top:150px;rotate:-3deg"><img src="img/thumb_5.jpg" alt=""></div>
+    <div class="polaroid fx down" data-cue="1@0.7:on" style="left:1560px;top:138px;rotate:4deg"><img src="img/thumb_6.jpg" alt=""></div>
+
+    <div class="tag fx stamp" data-cue="4@0.3:on;4@0.34:sfx-alert" style="left:84px;top:330px;z-index:7;background:var(--red);color:#fff;font-size:40px;rotate:-5deg">1순위 · 지점 01<small style="color:#FFE3E3">폐어구 위주 · 6.0 m² · 약 3.9마대(추정)</small></div>
+    <div class="line fx fade" data-cue="2:on" style="left:90px;top:462px;width:1740px"></div>
+    <div class="hang fx down swingy" data-cue="2@0.1:on;2@0.14:sfx-click" style="left:130px;top:486px;width:500px"><strong>16.7 m²</strong><span>쓰레기가 덮은 면적</span></div>
+    <div class="hang fx down swingy" data-cue="2@0.38:on;2@0.42:sfx-click" style="left:710px;top:486px;width:500px"><strong>약 10.8마대</strong><span>예상 수거량 (추정)</span></div>
+    <div class="hang fx down swingy" data-cue="3@0.3:on;3@0.34:sfx-report_done" style="left:1290px;top:486px;width:500px"><strong style="color:var(--gear)">약 1분</strong><span>사진 올리기부터 계획서까지</span></div>
+
+    <div class="ratio fx up" data-cue="2@0.7:on" style="left:130px;top:760px;width:1660px">
+      <div style="width:38%;background:var(--gear)">폐어구 38%</div>
+      <div style="width:36%;background:var(--buoy)">스티로폼 부표 36%</div>
+      <div style="width:26%;background:var(--plastic)">플라스틱류 26%</div>
+    </div>
+    <div class="note-s fx fade" data-cue="2@0.75:on" style="left:134px;top:866px">분류별 면적 비율 · 수거량은 환산 계수로 구한 추정값입니다</div>
+  </section>
+
+  <!-- 8. 한계와 다음 단계 -->
+  <section class="scene" id="s8">
+    <div class="chip plain fx left" data-cue="1:on">한계와 다음 단계</div>
+    <div class="head fx left" data-cue="1@0.05:on" style="left:130px;top:160px;background:var(--red);rotate:-1.5deg">아직 한계</div>
+    <div class="sticky y fx down" data-cue="1@0.3:on" style="left:90px;top:290px;width:500px;rotate:-2deg">제주 사진 기준의<br>정확도 숫자가 없음</div>
+    <div class="sticky b fx down" data-cue="1@0.65:on" style="left:130px;top:590px;width:500px;rotate:1.5deg">파도 거품을 쓰레기로<br>잘못 잡기도 함</div>
+    <div class="head fx right" data-cue="2@0.02:on" style="left:960px;top:160px;background:var(--teal);rotate:1deg">다음 단계</div>
+    <div class="sticky g fx down" data-cue="2@0.2:on" style="left:940px;top:290px;width:460px;rotate:1.5deg">우리 사진에<br>정답을 붙여<br>정확도 재기</div>
+    <div class="sticky y fx down" data-cue="2@0.62:on" style="left:1420px;top:300px;width:440px;rotate:-1.5deg">환산 계수를<br>현장 값으로<br>맞추기</div>
+    <div class="sticky b fx down" data-cue="3@0.15:on" style="left:1170px;top:640px;width:520px;min-height:200px;rotate:1deg">수거 전후 비교로<br>치운 효과 확인</div>
+    <div class="char fx up" data-who="sook" data-anim="idle" data-cue="1@0.15:on;1@0.3:point;2@0.02:flip;2@0.02:point;3:-flip;3:talk;3@0.6:wave" style="left:630px;top:450px;width:280px;height:480px"></div>
+  </section>
+
+  <!-- 9. 팀 -->
+  <section class="scene" id="s9">
+    <div class="coast"></div>
+    <div class="drone fx cross" data-cue="3:on" style="left:0;top:330px;width:220px;height:124px"></div>
+    <div class="board fx unfold" data-cue="3@0.3:on;3@0.34:sfx-report_done" style="left:480px;top:34px;width:960px;padding:30px 60px 34px">
+      <i class="pin" style="left:54px"></i><i class="pin" style="right:54px"></i>
+      <h1 style="font-size:120px">감사합니다</h1>
+      <p>깨끗한 제주 바당을 위해 · 바당클린맵</p>
+    </div>
+    <div class="char fx walkin far" data-who="sook" data-anim="walk" data-cue="1:on;1+2.5:idle;2@0.06:wave;2@0.34:idle;3@0.3:cheer" style="left:300px;top:406px;width:270px;height:490px"></div>
+    <div class="char fx walkin far" data-who="hak" data-anim="walk" data-cue="1:on;1+2.5:idle;2@0.34:wave;2@0.56:idle;3@0.3:cheer" style="left:660px;top:370px;width:320px;height:526px"></div>
+    <div class="char fx walkin far" data-who="jun" data-anim="walk" data-cue="1:on;1+2.5:idle;2@0.56:wave;2@0.76:idle;3@0.3:cheer" style="left:1040px;top:352px;width:290px;height:544px"></div>
+    <div class="char fx walkin far" data-who="ha" data-anim="walk" data-cue="1:on;1+2.5:idle;2@0.76:wave;3@0.3:cheer" style="left:1390px;top:412px;width:250px;height:484px"></div>
+    <div class="credit fx fade" data-cue="3@0.5:on">데이터: Roboflow Universe 해안 쓰레기 프로젝트 12개 (CC BY 4.0) · Sargassum Segmented Dataset (Arellano-Verdejo, 2021) · BePLi Dataset v2 (Hidaka 외, 2023, 비교용 1차 모델)<br>지도: 브이월드, OpenStreetMap · 인물 그림, 음성, 배경음악은 AI로 만들었습니다. 드론 사진과 탐지 결과, 앱 화면은 실제 그대로입니다.</div>
+    <div class="name fx pop" data-cue="2@0.05:on;3:gone" style="left:330px;top:292px">이현숙<small>팀장 · AI</small></div>
+    <div class="name fx pop" data-cue="2@0.33:on;3:gone" style="left:724px;top:256px">김학주<small>드론 데이터</small></div>
+    <div class="name fx pop" data-cue="2@0.55:on;3:gone" style="left:1086px;top:238px">김준호<small>코딩 · 화면</small></div>
+    <div class="name fx pop" data-cue="2@0.75:on;3:gone" style="left:1410px;top:298px">김준하<small>기획 · 디자인</small></div>
+  </section>
+
+  <div class="grain"></div>
+  <div id="brand"><img src="img/logo.png" alt="">바당클린맵</div>
+  <div id="sub"></div>
+  <div id="bar"></div>
+  <div id="clock"></div>
+  <div id="toast"></div>
+
+  <div id="cover">
+    <div class="box">
+      <h2><img src="img/logo.png" alt="">바당클린맵</h2>
+      <div class="go">눌러서 시작</div>
+      <p><kbd>Space</kbd> 멈춤 · <kbd>→</kbd> 다음 줄 · <kbd>←</kbd> 장면 처음 · <kbd>F</kbd> 전체 화면<br>
+         <kbd>N</kbd> 음성 끄기(직접 말하기) · <kbd>M</kbd> 배경음악 · <kbd>S</kbd> 자막 · <kbd>T</kbd> 시계 · <kbd>Home</kbd> 처음부터</p>
+    </div>
+  </div>
+</div>
+
+<script src="js/lines.js"></script>
+<script src="js/scenery.js"></script>
+<script src="js/show.js"></script>
+</body>
+</html>
