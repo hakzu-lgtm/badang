@@ -82,4 +82,30 @@
     weed: `<svg viewBox="0 0 170 80"><path d="M8 58 q18 -40 46 -22 q20 -30 44 -6 q26 -22 40 6 q24 2 24 24 q-80 22 -154 -2z" fill="#8B5E34"/><g fill="#A9794A"><circle cx="40" cy="42" r="8"/><circle cx="74" cy="34" r="7"/><circle cx="104" cy="44" r="8"/><circle cx="134" cy="48" r="6"/></g></svg>`,
   };
   document.querySelectorAll(".trash").forEach((el) => { el.innerHTML = trash[el.dataset.kind] || ""; });
+
+  // 화면 아래에 깔리는 잔물결(자료 장면의 바닥)
+  const footSvg = `
+<svg viewBox="0 0 2400 150" preserveAspectRatio="none" aria-hidden="true">
+  <path class="w1" d="${wave(46, 12, 380)}" fill="#DCF1F2"/>
+  <path class="w2" d="${wave(78, 14, 440, 90)}" fill="#BFE6E8"/>
+  <path class="w3" d="${wave(112, 12, 500, 40)}" fill="#9AD6DA"/>
+</svg>`;
+  document.querySelectorAll(".seafoot").forEach((el) => { el.innerHTML = footSvg; });
+
+  // 표와 그래프(js/charts.js). 없으면 빈 채로 둔다.
+  const charts = window.CHARTS || {};
+  document.querySelectorAll("[data-chart]").forEach((el) => { el.insertAdjacentHTML("beforeend", charts[el.dataset.chart] || ""); });
+  const nums = window.CHART_NUMS || {};
+  document.querySelectorAll("[data-num]").forEach((el) => { if (nums[el.dataset.num] !== undefined) el.dataset.count = nums[el.dataset.num]; });
+
+  // 마지막 장면의 색종이. 자리와 빠르기는 번호로 정해 매번 같은 모습이 나온다.
+  const colors = ["#0E8C9B", "#F2C230", "#5BB8F5", "#F27A30", "#0B2E4A", "#FFFDF8"];
+  document.querySelectorAll(".confetti").forEach((el) => {
+    let html = "";
+    for (let n = 0; n < 70; n++) {
+      const left = (n * 137) % 1900, size = 16 + (n * 7) % 18, time = 3.2 + ((n * 13) % 20) / 10, delay = ((n * 29) % 40) / 10;
+      html += `<i style="left:${left}px;width:${size}px;height:${Math.round(size * 0.6)}px;background:${colors[n % colors.length]};--t:${time}s;--d:${delay}s;--r:${200 + (n * 53) % 500}deg"></i>`;
+    }
+    el.innerHTML = html;
+  });
 })();

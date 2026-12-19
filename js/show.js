@@ -31,27 +31,33 @@
   // ── 등장인물: 자세 그림을 바꿔 끼워 움직인다 ──
   const ANIMS = {
     idle: { seq: [1], ms: 600, cls: "" },
-    wave: { seq: [1, 2], ms: 330, cls: "" },
+    wave: { seq: [1, 2], ms: 330, cls: "waving" },
     work: { seq: [3], ms: 600, cls: "" },
     cheer: { seq: [1, 4], ms: 300, cls: "hop" },
     worry: { seq: [2, 3], ms: 620, cls: "" },
     happy: { seq: [4], ms: 600, cls: "hop" },
     point: { seq: [5], ms: 600, cls: "" },
-    talk: { seq: [1, 6], ms: 300, cls: "" },
+    talk: { seq: [1, 6], ms: 300, cls: "talking" },
     walk: { seq: [7, 8], ms: 240, cls: "walking" },
+    bow: { seq: [3], ms: 600, cls: "" },                 // 단체복 인물의 3번 자세는 인사
+    pick: { seq: [9, 10], ms: 560, cls: "" },            // 아래 넷은 공무원 인물(자세 12개)만 쓴다
+    tools: { seq: [9], ms: 600, cls: "" },
+    tablet: { seq: [11], ms: 600, cls: "" },
+    thumb: { seq: [12], ms: 600, cls: "hop" },
   };
+  const POSE_COUNT = { gong: 12 };                       // 적혀 있지 않은 인물은 8개
   const POSES = 8;
   const chars = [...document.querySelectorAll(".char")];
   chars.forEach((el) => {
     const who = el.dataset.who;
     const body = document.createElement("div");
     body.className = "body " + (el.dataset.idle || "sway");
-    for (let n = 1; n <= POSES; n++) {
+    for (let n = 1; n <= (POSE_COUNT[who] || POSES); n++) {
       const img = new Image();
       img.dataset.pose = n;
       img.alt = "";
       img.onerror = () => { img.dataset.missing = "1"; if (n === 1) el.classList.add("noimg"); };
-      img.src = `img/char_${who}_${n}.png`;
+      img.src = `img/char_${who}_${n}.webp`;
       body.appendChild(img);
     }
     el.appendChild(body);
@@ -68,12 +74,19 @@
   }
   function setAnim(el, name) {
     if (!ANIMS[name]) return;
-    el.classList.remove("hop", "walking");
+    const changed = el._anim !== name;
+    el.classList.remove("hop", "walking", "talking", "waving", "snap");
     el._anim = name;
     el._frame = 0;
     el._next = 0;
     if (ANIMS[name].cls) el.classList.add(ANIMS[name].cls);
     showPose(el, ANIMS[name].seq[0]);
+    if (changed && !STILL) {
+      void el.offsetWidth;                                 // 자세가 바뀌는 순간의 탄력(snap)을 다시 튼다
+      el.classList.add("snap");
+      clearTimeout(el._snapTimer);                         // 그림을 번갈아 끼우는 동안 계속 튀지 않게 곧 뗀다
+      el._snapTimer = setTimeout(() => el.classList.remove("snap"), 420);
+    }
   }
   function tickChars(now) {
     chars.forEach((el) => {
@@ -104,6 +117,31 @@
     return { ...info, el, cues };
   });
   scenes.forEach(() => bar.appendChild(document.createElement("i")));
+  scenes.forEach((scene, index) => scene.el.classList.add("t" + (index % 4)));   // 장면이 들어오는 방향을 번갈아 바꾼다
+
+  // ── 올라가는 숫자: <b data-count="11.4" data-dec="1" [data-from="0"] [data-ms="1100"]> ──
+  function countText(el, value) {
+    const dec = Number(el.dataset.dec || 0);
+    return value.toLocaleString("ko-KR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  }
+  function runCounts(node, instant) {
+    const list = node.matches("[data-count]") ? [node] : [...node.querySelectorAll("[data-count]")];
+    list.forEach((el) => {
+      const to = Number(el.dataset.count), from = Number(el.dataset.from || 0), ms = Number(el.dataset.ms || 1100);
+      clearInterval(el._timer);
+      if (instant || STILL) { el.textContent = countText(el, to); return; }
+      const steps = 14;
+      let step = 0;
+      el.textContent = countText(el, from);
+      el._timer = setInterval(() => {
+        step += 1;
+        const eased = 1 - Math.pow(1 - step / steps, 2);
+        el.textContent = countText(el, step >= steps ? to : from + (to - from) * eased);
+        if (step >= steps) clearInterval(el._timer);
+      }, ms / steps);
+    });
+  }
+  document.querySelectorAll("[data-count]").forEach((el) => { el.textContent = countText(el, Number(el.dataset.count)); });
 
   function applyCue(cue, instant) {
     const { node, cls } = cue;
@@ -115,6 +153,9 @@
       node.classList.remove(cls.slice(1));
     } else {
       node.classList.add(cls);
+      if (cls === "on") runCounts(node, instant);
+      const stage = cls.match(/^st(\d)$/);                 // 그래프의 N번째 단계를 보여 준다
+      if (stage) node.querySelectorAll(".st-" + stage[1]).forEach((part) => part.classList.add("shown"));
     }
   }
   function resetScene(scene) {
@@ -124,6 +165,7 @@
       node.classList.toggle(name, node._base.has(name));
     });
     scene.el.querySelectorAll(".char").forEach((el) => setAnim(el, el.dataset.anim || "idle"));
+    scene.el.querySelectorAll(".shown").forEach((part) => part.classList.remove("shown"));
   }
 
   // ── 소리 ──
@@ -158,27 +200,44 @@
     audio.play().catch(() => {});
     state.audio = audio;
   }
-  // 배경음악: 재생기 두 개를 번갈아 쓰며 곡의 끝과 다음 곡의 처음을 겹쳐 잇는다
-  const BGM_VOLUME = 0.16, BGM_FADE = 2.0;
+  // 배경음악: 고른 한 곡을 되풀이한다. 재생기 두 개를 번갈아 쓰며 곡의 끝과 처음을 겹쳐 잇는다.
+  // 곡은 B 키로 바꾼다(주소에 ?bgm=2 를 붙이면 그 곡으로 시작). 크기는 - 와 = 키.
+  const BGM_FADE = 2.5;
+  const BGM_NAMES = { piano: "피아노와 현악", guitar: "어쿠스틱 기타", lofi: "로파이" };
+  let bgmVolume = 0.16;
   const bgmList = [].concat(SHOW.bgm || []);
   const players = bgmList.length ? [new Audio(), new Audio()] : [];
-  let playerNow = 0, trackNow = 0, bgmBroken = false;
+  let playerNow = 0, bgmBroken = false;
+  let trackNow = Math.min(Math.max(1, bgmList.length), Math.max(1, Number(params.get("bgm") || 1))) - 1;
   players.forEach((player) => { player.preload = "auto"; player.onerror = () => { bgmBroken = true; }; });
   function startBgm() {
     if (!players.length) return;
+    bgmBroken = false;
     players.forEach((player) => { player.pause(); player.volume = 0; });
     playerNow = 0;
-    trackNow = 0;
-    players[0].src = bgmList[0];
+    players[0].src = bgmList[trackNow];
     players[0].play().catch(() => {});
+  }
+  function bgmName() {
+    const key = (bgmList[trackNow].match(/bgm_\d+_(\w+)\./) || [])[1];
+    return BGM_NAMES[key] || key || "";
+  }
+  function nextBgm() {
+    if (bgmList.length < 2) return;
+    trackNow = (trackNow + 1) % bgmList.length;
+    startBgm();
+    say(`배경음악 ${trackNow + 1}/${bgmList.length}: ${bgmName()}`);
+  }
+  function changeBgmVolume(delta) {
+    bgmVolume = Math.min(0.6, Math.max(0.02, Math.round((bgmVolume + delta) * 100) / 100));
+    say(`배경음악 크기 ${Math.round(bgmVolume * 100)}`);
   }
   function tickBgm() {
     if (!players.length || bgmBroken) return;
     const current = players[playerNow], other = players[1 - playerNow];
-    const target = state.music && state.running && !state.paused ? BGM_VOLUME : 0;
+    const target = state.music && state.running && !state.paused ? bgmVolume : 0;
     const left = current.duration ? current.duration - current.currentTime : Infinity;
     if (left < BGM_FADE && other.paused) {
-      trackNow = (trackNow + 1) % bgmList.length;
       other.src = bgmList[trackNow];
       other.volume = 0;
       other.play().catch(() => {});
@@ -197,10 +256,44 @@
   const lineOf = () => scenes[state.scene].lines[state.line];
   const lineLength = (line) => line.dur + line.gap;
 
+  // 자막: 낱말로 나눠 두고, 읽는 속도에 맞춰 앞에서부터 채운다(K 키로 끄고 켠다)
+  let subWords = [], subSaid = 0;
+  function letterWeight(letter) {
+    if (/[0-9]/.test(letter)) return 1.7;                  // 숫자는 소리로 읽으면 길다
+    if (/[A-Za-z]/.test(letter)) return 0.9;
+    if (letter === "%" || letter === "²") return 3;
+    if (letter === "," || letter === ".") return 1.5;      // 쉼표와 마침표에서는 잠깐 쉰다
+    return 1;
+  }
+  function setSub(text) {
+    sub.textContent = "";
+    subWords = [];
+    subSaid = 0;
+    let sum = 0;
+    text.split(/(\s+)/).forEach((part) => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) { sub.appendChild(document.createTextNode(" ")); return; }
+      const span = document.createElement("span");
+      span.className = "w";
+      span.textContent = part;
+      sub.appendChild(span);
+      subWords.push({ span, start: sum });
+      sum += [...part].reduce((total, letter) => total + letterWeight(letter), 0);
+    });
+    subWords.forEach((word) => { word.start /= sum || 1; });
+  }
+  function tickSub(line) {
+    const progress = state.t / Math.max(0.5, line.dur) + 0.03;
+    while (subSaid < subWords.length && subWords[subSaid].start <= progress) {
+      subWords[subSaid].span.classList.add("said");
+      subSaid += 1;
+    }
+  }
+
   function startLine() {
     const scene = scenes[state.scene], line = lineOf();
     state.t = 0;
-    sub.textContent = line.text;
+    setSub(line.text);
     state.pending = scene.cues.filter((cue) => cue.line === state.line)
       .map((cue) => ({ ...cue, at: cue.frac * line.dur + cue.plus }))
       .sort((a, b) => a.at - b.at);
@@ -224,7 +317,7 @@
       to.el.classList.add("active");
       if (animate) to.el.classList.add("enter");
       const old = from;
-      setTimeout(() => { if (old !== scenes[state.scene]) { old.el.classList.remove("leave"); resetScene(old); } }, animate ? 800 : 0);
+      setTimeout(() => { if (old !== scenes[state.scene]) { old.el.classList.remove("leave"); resetScene(old); } }, animate ? 1100 : 0);
     } else {
       resetScene(to);
     }
@@ -291,6 +384,7 @@
       state.t += dt;
       const line = lineOf();
       while (state.pending.length && state.pending[0].at <= state.t) applyCue(state.pending.shift(), false);
+      tickSub(line);
       if (state.t >= lineLength(line)) next();
     }
     tickChars(now);
@@ -328,7 +422,11 @@
     else if (key === "f" || key === "F") toggleFull();
     else if (key === "n" || key === "N") { state.voice = !state.voice; if (!state.voice) stopVoice(); say(state.voice ? "음성 켬" : "음성 끔 (발표자가 직접 말하기)"); }
     else if (key === "m" || key === "M") { state.music = !state.music; say(state.music ? "배경음악 켬" : "배경음악 끔"); }
+    else if (key === "b" || key === "B") nextBgm();
+    else if (key === "-" || key === "_") changeBgmVolume(-0.03);
+    else if (key === "=" || key === "+") changeBgmVolume(0.03);
     else if (key === "s" || key === "S") document.body.classList.toggle("nosub");
+    else if (key === "k" || key === "K") { const off = document.body.classList.toggle("nokara"); say(off ? "자막 채우기 끔" : "자막 채우기 켬"); }
     else if (key === "t" || key === "T") document.body.classList.toggle("noclock");
   });
   function toggleFull() {
@@ -349,5 +447,5 @@
   }
   if (params.get("clock") === "1") document.body.classList.remove("noclock");
   requestAnimationFrame(frame);
-  window.__show = { state, scenes, total, players };
+  window.__show = { state, scenes, total, players, bgm: () => ({ track: trackNow, list: bgmList, volume: bgmVolume }) };
 })();

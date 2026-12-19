@@ -1,0 +1,226 @@
+/* 바당클린맵 최종 발표 - 모션그래픽 층 (2026-12-19)
+   1) 키네틱 타이포그래피: 글자·낱말 단위 등장, 큰 글자 전환 화면, 읽는 속도에 맞춰 채워지는 자막
+   2) 캐릭터 애니메이션: 숨쉬기, 걸음, 점프, 자세가 바뀔 때의 탄력, 말풍선, 감정 표시
+   3) 제품 홍보 모션그래픽: 노트북 목업, 커서, 강조 상자, 마무리 화면(로고·주소·QR)
+   종이 조각(show.css)은 steps()로 끊어 움직이고, 이 층은 부드럽게 움직여 대비를 준다.
+   글자를 쪼개는 일과 노트북 틀은 js/motion.js가 한다. */
+
+:root {
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-back: cubic-bezier(.34, 1.56, .64, 1);
+  --outline: 6px 0 var(--white), -6px 0 var(--white), 0 6px var(--white), 0 -6px var(--white),
+             4px 4px var(--white), -4px 4px var(--white), 4px -4px var(--white), -4px -4px var(--white);
+}
+
+/* ══ 1. 키네틱 타이포그래피 ═══════════════════════════════════ */
+/* motion.js가 [data-kt] 안의 글을 낱말(.w)과 글자(.c)로 쪼갠다. --i는 글자 번호, --wi는 낱말 번호.
+   움직임은 그 요소(또는 그 조상)에 on이 붙을 때 시작한다. --kd는 시작을 늦추는 시간. */
+.kt .w { display: inline-block; white-space: nowrap; }
+.kt .c { display: inline-block; }
+
+/* rise: 글자가 아래에서 솟아오른다 */
+.kt[data-kt="rise"] .w { overflow: hidden; vertical-align: bottom; padding-top: .14em; margin-top: -.14em; }
+:is(.kt.on, .on .kt)[data-kt="rise"] .c { animation: ktRise .75s var(--ease-back) both; animation-delay: calc(var(--kd, 0s) + var(--i) * 45ms); }
+@keyframes ktRise { from { transform: translateY(125%) rotate(12deg); } to { transform: none; } }
+
+/* slam: 낱말이 크게 날아와 꽂힌다 */
+:is(.kt.on, .on .kt)[data-kt="slam"] .w { animation: ktSlam .62s cubic-bezier(.2, .9, .3, 1.2) both; animation-delay: calc(var(--kd, 0s) + var(--wi) * var(--ks, 260ms)); }
+@keyframes ktSlam {
+  0% { transform: scale(3.6) rotate(-7deg); opacity: 0; filter: blur(10px); }
+  52% { transform: scale(.88) rotate(1.5deg); opacity: 1; filter: blur(0); }
+  76% { transform: scale(1.07); }
+  100% { transform: none; }
+}
+
+/* pop: 글자가 하나씩 튀어나온 뒤 물결처럼 출렁인다 */
+:is(.kt.on, .on .kt)[data-kt="pop"] .c {
+  animation: ktPop .7s var(--ease-back) both, ktWave 1.7s ease-in-out infinite alternate;
+  animation-delay: calc(var(--kd, 0s) + var(--i) * 80ms), calc(var(--kd, 0s) + 1.3s + var(--i) * 130ms);
+}
+@keyframes ktPop { 0% { transform: translateY(70px) scale(0) rotate(-28deg); opacity: 0; } 55% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes ktWave { from { translate: 0 0; } to { translate: 0 -12px; } }
+
+/* type: 타자 치듯 한 글자씩 */
+:is(.kt.on, .on .kt)[data-kt="type"] .c { animation: ktType .01s steps(1) both; animation-delay: calc(var(--kd, 0s) + var(--i) * 55ms); }
+@keyframes ktType { from { opacity: 0; } to { opacity: 1; } }
+
+/* 형광펜 밑줄이 왼쪽에서 그어진다 */
+em.mark { font-style: normal; background: linear-gradient(var(--plastic), var(--plastic)) no-repeat 0 94% / 100% 30%; }
+:is(.kt.on, .on .kt) em.mark { animation: markSweep .7s var(--ease-out) both; animation-delay: calc(var(--kd, 0s) + var(--md, .9s)); }
+@keyframes markSweep { from { background-size: 0% 30%; } to { background-size: 100% 30%; } }
+
+/* 큰 머리글(풍경 위에 얹는 글) */
+.kline { position: absolute; left: 0; right: 0; z-index: 7; text-align: center; font-family: var(--title); font-size: 124px; line-height: 1.12; color: var(--navy); text-shadow: var(--outline), 0 16px 16px rgba(11, 46, 74, .28); pointer-events: none; }
+.kline em { font-style: normal; color: var(--teal); }
+.kline .hot { color: var(--red); }
+.kline small { display: block; margin-top: 10px; font-family: var(--body); font-size: 42px; font-weight: 800; color: var(--teal-dark); text-shadow: var(--outline); }
+.kline.on small { animation: smallUp .6s var(--ease-out) .75s both; }
+@keyframes smallUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+
+/* 화면 이름 옆의 한 줄 소개 */
+.pitch { position: absolute; top: 48px; z-index: 6; font-family: var(--title); font-size: 52px; line-height: 1.2; color: var(--navy); white-space: nowrap; }
+.pitch em { font-style: normal; color: var(--teal); }
+
+/* 큰 글자 전환 화면: 색 띠 세 장이 차례로 덮고, 글자가 꽂힌 뒤, 다시 걷힌다(2.7초) */
+.bumper { position: absolute; inset: 0; z-index: 45; visibility: hidden; overflow: hidden; pointer-events: none; display: grid; place-content: center; text-align: center; }
+.bumper i { position: absolute; inset: 0 -8%; transform: translateX(-112%) skewX(-8deg); }
+.bumper i:nth-child(1) { background: var(--plastic); }
+.bumper i:nth-child(2) { background: var(--teal); }
+.bumper i:nth-child(3) { background: var(--navy); }
+.bumper p, .bumper > span { position: relative; }
+.bumper p { font-family: var(--title); font-size: 176px; line-height: 1.12; color: #fff; }
+.bumper p em { font-style: normal; color: var(--plastic); }
+.bumper > span { display: block; margin-top: 22px; font-size: 48px; font-weight: 800; color: #BFE6E8; letter-spacing: .04em; }
+.bumper.on { animation: bumperLife 2.7s linear both; }
+@keyframes bumperLife { 0%, 99% { visibility: visible; } 100% { visibility: hidden; } }
+.bumper.on i { animation: 2.7s cubic-bezier(.7, 0, .2, 1) both; }
+.bumper.on i:nth-child(1) { animation-name: wipe1; }
+.bumper.on i:nth-child(2) { animation-name: wipe2; }
+.bumper.on i:nth-child(3) { animation-name: wipe3; }
+@keyframes wipe1 { 0% { transform: translateX(-112%) skewX(-8deg); } 13%, 88% { transform: translateX(0) skewX(-8deg); } 100% { transform: translateX(112%) skewX(-8deg); } }
+@keyframes wipe2 { 0%, 4% { transform: translateX(-112%) skewX(-8deg); } 17%, 84% { transform: translateX(0) skewX(-8deg); } 96%, 100% { transform: translateX(112%) skewX(-8deg); } }
+@keyframes wipe3 { 0%, 8% { transform: translateX(-112%) skewX(-8deg); } 21%, 80% { transform: translateX(0) skewX(-8deg); } 92%, 100% { transform: translateX(112%) skewX(-8deg); } }
+.bumper.on p { animation: bumperText 2.7s linear both; --kd: .52s; --ks: 200ms; }
+@keyframes bumperText { 0%, 79% { opacity: 1; transform: none; } 87%, 100% { opacity: 0; transform: translateX(160px); } }
+.bumper.on > span { animation: bumperSub 2.7s var(--ease-out) both; }
+@keyframes bumperSub { 0%, 34% { opacity: 0; transform: translateY(40px); } 46%, 77% { opacity: 1; transform: none; } 85%, 100% { opacity: 0; transform: translateX(160px); } }
+
+/* 자막: 읽는 속도에 맞춰 낱말이 채워진다(K 키로 끄고 켠다) */
+#sub .w { display: inline-block; color: #96A1A9; transition: color .14s linear; }
+#sub .w.said { color: var(--ink); }
+body.nokara #sub .w, body.still #sub .w { color: var(--ink); }
+
+/* 카드와 머리글의 제목 글자 */
+.rule h3.kt, .card h3.kt, .step h3.kt { --kd: .45s; }
+.head.kt { --kd: .3s; }
+
+/* ══ 2. 캐릭터 애니메이션 ═════════════════════════════════════ */
+/* 서 있을 때: 숨 쉬듯 천천히 */
+.char .body.sway { animation: breathe 2.1s ease-in-out infinite alternate; }
+@keyframes breathe { from { transform: rotate(-1.5deg) scaleY(1); } to { transform: rotate(1.5deg) scaleY(1.024); } }
+/* 환호: 웅크렸다 뛰어오르고, 닿을 때 눌린다 */
+.char.hop .body { animation: hopJump .64s cubic-bezier(.3, 0, .3, 1) infinite; }
+@keyframes hopJump {
+  0%, 100% { transform: translateY(0) scale(1.07, .91); }
+  38% { transform: translateY(-56px) scale(.95, 1.07); }
+  56% { transform: translateY(-60px) scale(1, 1); }
+  86% { transform: translateY(0) scale(1.09, .89); }
+}
+/* 걷기: 한 걸음마다 들썩이고 몸이 좌우로 기운다 */
+.char.walking .body { animation: stepWalk .48s ease-in-out infinite; }
+@keyframes stepWalk { 0%, 100% { transform: translateY(0) rotate(-2.4deg); } 25% { transform: translateY(-13px) rotate(0); } 50% { transform: translateY(0) rotate(2.4deg); } 75% { transform: translateY(-13px) rotate(0); } }
+/* 말하기, 손 흔들기 */
+.char.talking .body { animation: talkBob .6s ease-in-out infinite alternate; }
+@keyframes talkBob { from { transform: rotate(-1.4deg) translateY(0); } to { transform: rotate(1.8deg) translateY(-6px); } }
+.char.waving .body { animation: waveTilt .66s ease-in-out infinite alternate; }
+@keyframes waveTilt { from { transform: rotate(-3.2deg); } to { transform: rotate(3.2deg) translateY(-4px); } }
+/* 자세가 바뀌는 순간: 눌렸다 늘어나며 자리 잡는다 */
+.char.snap img.show { animation: poseSnap .38s var(--ease-back) both; transform-origin: 50% 100%; }
+@keyframes poseSnap { 0% { transform: scale(1.13, .85); } 55% { transform: scale(.94, 1.07); } 100% { transform: none; } }
+/* 발밑 그림자(땅에 서 있는 장면만) */
+.char.gnd::before { content: ""; position: absolute; left: 50%; bottom: -12px; width: 58%; height: 28px; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(11, 46, 74, .34), rgba(11, 46, 74, 0)); }
+.char.gnd.hop::before { animation: shadowHop .64s cubic-bezier(.3, 0, .3, 1) infinite; }
+@keyframes shadowHop { 0%, 86%, 100% { scale: 1 1; opacity: 1; } 47% { scale: .55 .55; opacity: .45; } }
+/* 멀리서 걸어 들어올 때 한 사람씩 차례로 */
+.walkin.far.on { animation-delay: var(--wd, 0s); }
+
+/* 말풍선: 꼬리 쪽에서 부풀고, 글은 타자 치듯 나온다 */
+.bubble { position: absolute; z-index: 9; padding: 14px 28px 16px; border-radius: 28px; background: var(--white); box-shadow: var(--shadow); font-family: var(--title); font-size: 38px; line-height: 1.2; color: var(--navy); white-space: nowrap; transform-origin: 14% 130%; --kd: .3s; }
+.bubble::after { content: ""; position: absolute; left: 36px; bottom: -13px; width: 30px; height: 30px; background: var(--white); rotate: 45deg; border-radius: 0 0 6px 0; box-shadow: 8px 8px 10px rgba(11, 46, 74, .16); }
+.bubble.r { transform-origin: 86% 130%; }
+.bubble.r::after { left: auto; right: 36px; }
+.bubble.tl { transform-origin: -8% 50%; }                       /* 꼬리가 왼쪽 옆에 달린 말풍선 */
+.bubble.tl::after { left: -12px; bottom: auto; top: calc(50% - 15px); border-radius: 0 0 0 6px; box-shadow: -6px 8px 10px rgba(11, 46, 74, .12); }
+.bubble.on { animation: bubbleIn .5s var(--ease-back) both, floaty 2.8s ease-in-out .5s infinite alternate; }
+@keyframes bubbleIn { from { transform: scale(0) rotate(-10deg); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* 감정 표시: 물음표, 느낌표, 반짝임, 땀방울 */
+.emo { position: absolute; z-index: 9; font-family: var(--title); font-style: normal; font-size: 104px; line-height: 1; color: var(--red); text-shadow: var(--outline), 0 10px 10px rgba(11, 46, 74, .3); pointer-events: none; }
+.emo.ex { color: var(--gear); }
+.emo.navy { color: var(--navy); }
+.emo.on { animation: emoIn .5s var(--ease-back) both, emoWiggle 1s ease-in-out .5s infinite alternate; }
+@keyframes emoIn { from { transform: translateY(46px) scale(0) rotate(-40deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes emoWiggle { from { rotate: -11deg; translate: 0 0; } to { rotate: 11deg; translate: 0 -12px; } }
+.emo.spark, .emo.drop { width: 76px; height: 76px; background: center / contain no-repeat; filter: drop-shadow(0 6px 5px rgba(11, 46, 74, .28)); }
+.emo.spark { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><path d='M40 4 C44 28 52 36 76 40 C52 44 44 52 40 76 C36 52 28 44 4 40 C28 36 36 28 40 4z' fill='%23F2C230' stroke='%23FFFDF8' stroke-width='5' stroke-linejoin='round'/></svg>"); }
+.emo.spark.sm { width: 48px; height: 48px; }
+.emo.spark.on { animation: emoIn .45s var(--ease-back) both, sparkle .8s ease-in-out .45s infinite alternate; }
+@keyframes sparkle { from { scale: .55; rotate: 0deg; } to { scale: 1.18; rotate: 45deg; } }
+.emo.drop { width: 46px; height: 62px; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 62'><path d='M23 4 C34 22 42 32 42 42 A19 19 0 0 1 4 42 C4 32 12 22 23 4z' fill='%235BB8F5' stroke='%23FFFDF8' stroke-width='5' stroke-linejoin='round'/></svg>"); }
+.emo.drop.on { animation: emoIn .4s var(--ease-back) both, dropFall 1.1s ease-in .4s infinite; }
+@keyframes dropFall { 0% { translate: 0 0; opacity: 1; } 80% { opacity: 1; } 100% { translate: 0 46px; opacity: 0; } }
+
+/* ══ 3. 제품 홍보 모션그래픽 ══════════════════════════════════ */
+/* 노트북 목업: 화면 사진을 노트북 안에 넣는다. motion.js가 주소창 줄(.chrome)을 끼운다. */
+.frame.device { padding: 18px 18px 22px; background: #1B2733; border-radius: 22px 22px 8px 8px; box-shadow: 0 2px 0 rgba(255, 255, 255, .2) inset, 0 34px 54px rgba(11, 46, 74, .4); }
+.frame.device .tape { display: none; }
+.frame.device::before { content: ""; position: absolute; left: 50%; top: 6px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #41505F; }
+.frame.device::after { content: ""; position: absolute; left: -6%; right: -6%; top: 100%; height: 26px; border-radius: 3px 3px 30px 30px; background: linear-gradient(#EEF2F5, #B5C0C9); box-shadow: 0 18px 24px rgba(11, 46, 74, .32); }
+.device .chrome { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; background: #E6ECF0; border-radius: 8px 8px 0 0; }
+.device .chrome i { width: 12px; height: 12px; border-radius: 50%; background: var(--red); }
+.device .chrome i:nth-child(2) { background: var(--plastic); }
+.device .chrome i:nth-child(3) { background: var(--teal); }
+.device .chrome span { flex: 1; height: 24px; margin-left: 12px; padding: 0 16px; border-radius: 12px; background: #fff; font-size: 15px; font-weight: 700; line-height: 24px; color: #5B6770; white-space: nowrap; overflow: hidden; }
+.device .view { position: relative; border-radius: 0 0 4px 4px; }
+.frame.device .view img { transition: transform 1.3s cubic-bezier(.6, 0, .2, 1); }
+/* 들어올 때: 비스듬히 누운 채 멀리서 날아와 정면으로 선다. 그 뒤에는 천천히 떠 있다. */
+.fx.dev3d.on { animation: deviceIn 1.3s var(--ease-out) both, deviceFloat 6.5s ease-in-out 1.3s infinite alternate; }
+@keyframes deviceIn {
+  0% { transform: perspective(2200px) translate3d(-260px, 460px, -700px) rotateY(46deg) rotateX(20deg); opacity: 0; }
+  28% { opacity: 1; }
+  100% { transform: perspective(2200px) rotateY(-2deg) rotateX(1.2deg); }
+}
+@keyframes deviceFloat { from { transform: perspective(2200px) rotateY(-2deg) rotateX(1.2deg) translateY(0); } to { transform: perspective(2200px) rotateY(2deg) rotateX(-1deg) translateY(-9px); } }
+/* 화면 위를 지나가는 빛 */
+.device .view::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, .6) 50%, rgba(255, 255, 255, 0) 62%); transform: translateX(-130%); pointer-events: none; }
+.device.on .view::after { animation: glare 1.1s ease-in-out 1.15s both; }
+@keyframes glare { from { transform: translateX(-130%); } to { transform: translateX(130%); } }
+/* 제목 판 위를 지나가는 빛 */
+.board.shine { overflow: hidden; }
+.board.shine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, .85) 50%, rgba(255, 255, 255, 0) 60%); transform: translateX(-130%); pointer-events: none; }
+.board.shine.on::after { animation: glare 1.2s ease-in-out 1.4s both; }
+.board.shine .pin { top: 14px; width: 30px; height: 30px; }
+
+/* 커서: 자리(left, top)가 화살표 끝이다. --fx, --fy에서 날아오고, to2가 붙으면 --tx, --ty만큼 옮긴다. */
+.cursor { position: absolute; z-index: 9; width: 46px; height: 60px; margin: -4px 0 0 -8px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 60'><path d='M8 4 L8 46 L19 36 L27 55 L35 51 L27 33 L42 33 Z' fill='%230B2E4A' stroke='%23FFFDF8' stroke-width='4' stroke-linejoin='round'/></svg>") no-repeat; filter: drop-shadow(0 7px 6px rgba(11, 46, 74, .45)); transition: translate .9s cubic-bezier(.5, 0, .2, 1); transform-origin: 8px 4px; }
+.cursor.on { animation: cursorIn .9s var(--ease-out) both; }
+@keyframes cursorIn { from { transform: translate(var(--fx, 260px), var(--fy, 220px)); opacity: 0; } 25% { opacity: 1; } to { transform: none; } }
+.cursor.to2 { translate: var(--tx, 0) var(--ty, 0); }
+.cursor.click { animation: cursorClick .5s ease-out both; }
+.cursor.click2 { animation: cursorClick2 .5s ease-out both; }
+@keyframes cursorClick { 0% { transform: scale(1); } 35% { transform: scale(.74); } 100% { transform: scale(1); } }
+@keyframes cursorClick2 { 0% { transform: scale(1); } 35% { transform: scale(.74); } 100% { transform: scale(1); } }
+.cursor::after { content: ""; position: absolute; left: 8px; top: 4px; width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 50%; border: 8px solid var(--plastic); opacity: 0; }
+.cursor.click::after { animation: clickRing .7s ease-out both; }
+.cursor.click2::after { animation: clickRing2 .7s ease-out both; }
+@keyframes clickRing { 0% { transform: scale(.15); opacity: 1; } 100% { transform: scale(1.25); opacity: 0; } }
+@keyframes clickRing2 { 0% { transform: scale(.15); opacity: 1; } 100% { transform: scale(1.25); opacity: 0; } }
+.cursor.grab::before { content: ""; position: absolute; left: 8px; top: 4px; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 5px rgba(255, 253, 248, .95), 0 4px 8px rgba(11, 46, 74, .4); z-index: -1; }
+
+/* 강조 상자: 화면의 한 곳을 짚는다 */
+.hl { position: absolute; z-index: 8; border: 6px solid var(--plastic); border-radius: 12px; box-shadow: 0 0 0 3px rgba(11, 46, 74, .4); pointer-events: none; }
+.hl.teal { border-color: var(--teal); }
+.hl.on { animation: hlIn .5s var(--ease-back) both, hlPulse 1.1s ease-in-out .5s infinite alternate; }
+@keyframes hlIn { from { transform: scale(1.4); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes hlPulse { from { box-shadow: 0 0 0 3px rgba(11, 46, 74, .4), 0 0 0 0 rgba(242, 194, 48, .5); } to { box-shadow: 0 0 0 3px rgba(11, 46, 74, .4), 0 0 0 14px rgba(242, 194, 48, 0); } }
+
+/* 끌어다 놓기: 사진이 커서와 함께 노트북 화면 속으로 들어간다 */
+.polaroid.dragto { translate: var(--tx, 0) var(--ty, 0); scale: .22; opacity: 0; transition: translate .9s cubic-bezier(.5, 0, .2, 1), scale .9s cubic-bezier(.5, 0, .2, 1), opacity .25s linear .7s; z-index: 8; }
+
+/* 마무리 화면: 로고, 이름, 주소, QR */
+.cta { position: absolute; z-index: 7; display: flex; align-items: center; gap: 34px; padding: 26px 34px 26px 40px; background: var(--white); border-radius: 26px; box-shadow: var(--shadow); overflow: hidden; transition: translate 1s var(--ease-out), scale 1s var(--ease-out); transform-origin: 100% 0; }
+.cta .logo { width: 150px; height: 150px; }
+.cta h2 { font-family: var(--title); font-weight: 400; font-size: 84px; line-height: 1.05; color: var(--navy); white-space: nowrap; }
+.cta .url { display: inline-block; margin-top: 12px; padding: 8px 24px; border-radius: 40px; background: var(--teal); color: #fff; font-family: var(--title); font-size: 40px; white-space: nowrap; }
+.cta p { margin-top: 10px; font-size: 27px; font-weight: 700; color: #5B6770; white-space: nowrap; }
+.cta .qr { width: 236px; height: 236px; border-radius: 12px; }
+.cta::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, .9) 50%, rgba(255, 255, 255, 0) 60%); transform: translateX(-130%); pointer-events: none; }
+.cta.on { animation: ctaIn .9s var(--ease-back) both; }
+@keyframes ctaIn { 0% { transform: translateY(-420px) scale(.6) rotate(-6deg); opacity: 0; } 30% { opacity: 1; } 100% { transform: none; } }
+.cta.on::after { animation: glare 1.2s ease-in-out 1s both; }
+.cta.on .qr { animation: qrIn .6s var(--ease-back) .7s both; }
+@keyframes qrIn { from { transform: scale(0) rotate(-20deg); } to { transform: none; } }
+.cta.dock { translate: var(--dx, 0) var(--dy, 0); scale: var(--ds, .6); }
+
+/* 확인용 멈춘 화면(?still=1)에서는 눌림 고리와 지나가는 빛을 그리지 않는다 */
+body.still .cursor::after, body.still .device .view::after, body.still .board.shine::after, body.still .cta::after { display: none; }
