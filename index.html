@@ -114,7 +114,7 @@
     <i class="arrow fx fade" data-cue="2@0.02:on" style="left:392px"></i>
     <div class="step fx pop" data-cue="2@0.04:on;2@0.04:sfx-click" style="left:426px"><b>2</b>
       <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16V8h8M32 8h8v8M40 32v8h-8M16 40H8v-8"/><circle cx="24" cy="24" r="7"/></svg></div>
-      <h3>AI 탐지</h3><p>쓰레기를 찾아 색칠</p></div>
+      <h3>AI 탐지</h3><p>딥러닝으로 찾아 색칠</p></div>
     <i class="arrow fx fade" data-cue="2@0.26:on" style="left:748px"></i>
     <div class="step fx pop" data-cue="2@0.28:on;2@0.28:sfx-click" style="left:782px"><b>3</b>
       <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 42s13-11 13-22a13 13 0 0 0-26 0c0 11 13 22 13 22z"/><circle cx="24" cy="20" r="4.5"/></svg></div>
@@ -173,7 +173,7 @@
         <i class="bar"></i>
       </div>
     </div>
-    <div class="note-s fx fade" data-cue="1@0.5:on" style="left:1110px;top:150px">팀이 직접 찍은 드론 사진 · 실제 탐지 결과 (YOLO26m)</div>
+    <div class="note-s fx fade" data-cue="1@0.5:on" style="left:1090px;top:150px">팀이 찍은 드론 사진 · 딥러닝 모델 YOLO26m의 실제 탐지 결과</div>
     <div class="legend fx right" data-cue="2@0.02:on" style="left:1110px;top:210px"><i style="background:var(--plastic)"></i>플라스틱류</div>
     <div class="legend fx right" data-cue="2@0.25:on" style="left:1110px;top:328px"><i style="background:var(--buoy)"></i>스티로폼 부표</div>
     <div class="legend fx right" data-cue="2@0.5:on" style="left:1110px;top:446px"><i style="background:var(--gear)"></i>폐어구</div>
@@ -242,8 +242,8 @@
   <!-- 5-1. 드론 촬영 -->
   <section class="scene" id="s5a">
     <div class="seafoot"></div>
-    <div class="bumper" data-cue="1:on"><i></i><i></i><i></i><p data-kt="slam">어떻게 <em>만들었나</em></p><span>데이터 · 학습 · 검증</span></div>
-    <div class="chip plain fx left" data-cue="1@0.28:on">데이터 · 드론 촬영</div>
+    <div class="bumper" data-cue="1:on"><i></i><i></i><i></i><p data-kt="slam">어떻게 <em>만들었나</em></p><span>빅데이터 · 딥러닝 학습 · 검증</span></div>
+    <div class="chip plain fx left" data-cue="1@0.28:on">학습 데이터 · 드론 촬영</div>
     <div class="drone fx cross small" data-cue="1@0.55:on" style="left:0;top:40px;width:170px;height:96px"></div>
     <div class="frame fx up zoom-flight" data-cue="1@0.3:on;1@0.75:zoom;3:-zoom" style="left:70px;top:150px;width:860px">
       <i class="tape tl"></i><i class="tape tr"></i>
@@ -275,7 +275,7 @@
   <!-- 5-2. 반자동 라벨링 -->
   <section class="scene" id="s5b">
     <div class="seafoot"></div>
-    <div class="chip plain fx left" data-cue="1:on">데이터 · 반자동 라벨링</div>
+    <div class="chip plain fx left" data-cue="1:on">학습 데이터 · 반자동 라벨링</div>
     <div class="polaroid fx down" data-cue="1@0.3:on" style="left:110px;top:190px;rotate:-7deg"><img src="img/thumb_1.jpg" alt=""></div>
     <div class="polaroid fx down" data-cue="1@0.38:on" style="left:300px;top:230px;rotate:5deg"><img src="img/thumb_2.jpg" alt=""></div>
     <div class="polaroid fx down" data-cue="1@0.46:on" style="left:180px;top:420px;rotate:3deg"><img src="img/thumb_3.jpg" alt=""></div>
@@ -305,9 +305,10 @@
   <!-- 5-3. 학습 -->
   <section class="scene" id="s5c">
     <div class="seafoot"></div>
-    <div class="chip plain fx left" data-cue="1:on">AI · 학습</div>
-    <div class="tag yellow fx stamp" data-cue="1@0.5:on;1@0.52:sfx-click" style="left:400px;top:40px;font-size:38px;rotate:-2deg;z-index:7">학습 <b data-num="runs"></b>번 · 약 <b data-num="hours"></b>시간</div>
-    <div class="tag fx pop" data-cue="1@0.75:on" style="left:880px;top:44px;font-size:30px;rotate:1deg">노트북 그래픽카드 한 장 (RTX 4070, 8GB)</div>
+    <div class="chip plain fx left" data-cue="1:on">딥러닝 · 학습</div>
+    <div class="tag yellow fx stamp" data-cue="1@0.5:on;1@0.52:sfx-click" style="left:390px;top:42px;font-size:33px;rotate:-2deg;z-index:7">딥러닝 학습 <b data-num="runs"></b>번 · 약 <b data-num="hours"></b>시간</div>
+    <div class="tag teal fx pop" data-cue="1@0.62:on" style="left:836px;top:46px;font-size:28px;rotate:1deg">빅데이터 · 학습 사진 <b data-num="train_images"></b>장</div>
+    <div class="tag fx pop" data-cue="1@0.75:on" style="left:1250px;top:46px;font-size:27px;rotate:-1deg">노트북 한 대 (RTX 4070, 8GB)</div>
     <div class="paper panel fx up" data-cue="1@0.1:on;3:gone" style="left:70px;top:150px;width:880px;height:750px">
       <h3>학습 기록 <small>드론 시험 사진 719장으로 잰 mAP50</small></h3>
       <div class="plot" data-chart="runs" data-cue="1@0.2:st1"></div>
@@ -387,7 +388,7 @@
       </svg>
     </div>
     <div class="tag fx pop" data-cue="2@0.08:on;2@0.1:sfx-click" style="left:1010px;top:570px">Streamlit<small>화면 · 서버</small></div>
-    <div class="tag navy fx pop" data-cue="2@0.2:on" style="left:1400px;top:570px">YOLO26m 세그멘테이션<small>탐지 모델</small></div>
+    <div class="tag navy fx pop" data-cue="2@0.2:on" style="left:1400px;top:570px">YOLO26m 세그멘테이션<small>딥러닝 탐지 모델</small></div>
     <div class="tag teal fx pop" data-cue="2@0.4:on;2@0.42:sfx-click" style="left:1010px;top:730px">브이월드 항공사진<small>지도</small></div>
     <div class="tag fx pop" data-cue="2@0.66:on;2@0.68:sfx-click" style="left:1400px;top:730px">언어 모델 (LLM)<small>계획서 글쓰기</small></div>
     <div class="char fx walkin flip" data-who="jun" data-anim="walk" data-cue="1@0.2:on;1@0.2+1.4:-flip;1@0.2+1.4:point;2:work;2@0.8:cheer" style="left:30px;top:580px;width:240px;height:360px;z-index:8;--from:-420px"></div>

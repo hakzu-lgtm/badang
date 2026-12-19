@@ -204,7 +204,7 @@
   // 곡은 B 키로 바꾼다(주소에 ?bgm=2 를 붙이면 그 곡으로 시작). 크기는 - 와 = 키.
   const BGM_FADE = 2.5;
   const BGM_NAMES = { piano: "피아노와 현악", guitar: "어쿠스틱 기타", lofi: "로파이" };
-  let bgmVolume = 0.16;
+  let bgmVolume = 0.096;   // 처음 0.16의 60%. 내레이션(말하는 구간 평균 -21.8 dBFS)보다 약 14 dB 작다
   const bgmList = [].concat(SHOW.bgm || []);
   const players = bgmList.length ? [new Audio(), new Audio()] : [];
   let playerNow = 0, bgmBroken = false;
